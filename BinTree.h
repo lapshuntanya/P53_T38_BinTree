@@ -29,11 +29,19 @@ class BinTree {
             showSubTree(p->right);
         }
     }
+
+    void delNode(Node<U>* p) {
+        if (p != nullptr) {
+            delNode(p->left);
+            delNode(p->right);
+            cout << "delete: " << p->info << endl;
+            delete p;
+        }
+    }
 public:
     BinTree() { root = nullptr; }
     ~BinTree() {
-        //!!!!!!!!!!!!!
-        //cout << "delete" << p->info << endl;
+        delNode(root);
     }
 
     void insert(U value) {
