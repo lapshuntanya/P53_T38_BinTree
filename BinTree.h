@@ -21,9 +21,20 @@ public:
 template <typename U>
 class BinTree {
     Node<U>* root; //Вказівник на перший вузол у дереві
+
+    void showSubTree(Node<U>* p) {
+        if (p != nullptr) {
+            showSubTree(p->left);
+            cout << p->info << " ";
+            showSubTree(p->right);
+        }
+    }
 public:
     BinTree() { root = nullptr; }
-    ~BinTree() {}
+    ~BinTree() {
+        //!!!!!!!!!!!!!
+        //cout << "delete" << p->info << endl;
+    }
 
     void insert(U value) {
         Node<U> * el = new Node<U>(value); // left=nullptr, info=812, right=nullptr;
@@ -56,7 +67,13 @@ public:
     Node<U>* search(U value) {
         //Повернути адресу вузла зі значенням value
         //Якщо value немає в дереві, то повернути nullptr
+        Node<U>* p = root;
 
+        while (p != nullptr) {
+            if (p->info == value) return p;
+
+            p = (value < p->info) ? p->left: p->right;
+        }
         return nullptr;
     }
 
@@ -65,7 +82,7 @@ public:
         if (root == nullptr)
             cout << "Дерево контейнерів порожнє!" << endl;
         else {
-            // . . .
+             showSubTree(root);
         }
     }
 

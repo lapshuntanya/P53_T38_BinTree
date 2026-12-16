@@ -20,4 +20,12 @@ int main() {
 
     cout << endl;
 
+    auto find = nums.search(75);
+    if (find == nullptr) cout << "Not found" << endl;
+    else
+        find->showNode();
+
+    cout << "=============================\n";
+
+    nums.showTree();
 }
